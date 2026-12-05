@@ -1,0 +1,121 @@
+{
+  "model": "runs\\extended\\weights\\best.pt",
+  "weights_sha256": "16752d8917267a4aa88f46dc56a5c9fc5c7be0680aa8c8dbd29a226240ae758e",
+  "ultralytics": "8.4.227",
+  "torch": "2.8.0+cu128",
+  "device": "0",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "mean_processing_ms": 24.97993414095369,
+  "settings": {
+    "weights": "models/best.pt",
+    "confidence": 0.325,
+    "nms_iou": 0.5,
+    "imgsz": 800,
+    "max_det": 300,
+    "device": "0"
+  },
+  "development_val": {
+    "images": 454,
+    "confidence": 0.325,
+    "match_iou": 0.5,
+    "per_class": {
+      "apple": {
+        "tp": 267,
+        "fp": 102,
+        "fn": 169,
+        "precision": 0.7235772357723578,
+        "recall": 0.6123853211009175,
+        "f1": 0.6633540372670808,
+        "mae": 0.46916299559471364
+      },
+      "banana": {
+        "tp": 152,
+        "fp": 91,
+        "fn": 201,
+        "precision": 0.6255144032921811,
+        "recall": 0.43059490084985835,
+        "f1": 0.5100671140939598,
+        "mae": 0.47577092511013214
+      },
+      "pear": {
+        "tp": 52,
+        "fp": 32,
+        "fn": 30,
+        "precision": 0.6190476190476191,
+        "recall": 0.6341463414634146,
+        "f1": 0.6265060240963854,
+        "mae": 0.11894273127753303
+      },
+      "orange": {
+        "tp": 453,
+        "fp": 395,
+        "fn": 307,
+        "precision": 0.5341981132075472,
+        "recall": 0.5960526315789474,
+        "f1": 0.5634328358208956,
+        "mae": 1.2863436123348018
+      }
+    },
+    "macro_f1": 0.5908400028195804,
+    "mae": 0.5875550660792952,
+    "negative_images": 10,
+    "false_positive_images": 6,
+    "false_positive_objects_on_negative": 15,
+    "negative_false_positive_rate": 0.6,
+    "mAP50": 0.5727072104693282,
+    "mAP50_95": 0.392387142132087
+  },
+  "reviewed_val": {
+    "images": 51,
+    "confidence": 0.325,
+    "match_iou": 0.5,
+    "per_class": {
+      "apple": {
+        "tp": 29,
+        "fp": 3,
+        "fn": 7,
+        "precision": 0.90625,
+        "recall": 0.8055555555555556,
+        "f1": 0.8529411764705882,
+        "mae": 0.1568627450980392
+      },
+      "banana": {
+        "tp": 25,
+        "fp": 21,
+        "fn": 39,
+        "precision": 0.5434782608695652,
+        "recall": 0.390625,
+        "f1": 0.45454545454545453,
+        "mae": 0.9019607843137255
+      },
+      "pear": {
+        "tp": 13,
+        "fp": 3,
+        "fn": 4,
+        "precision": 0.8125,
+        "recall": 0.7647058823529411,
+        "f1": 0.787878787878788,
+        "mae": 0.09803921568627451
+      },
+      "orange": {
+        "tp": 30,
+        "fp": 7,
+        "fn": 19,
+        "precision": 0.8108108108108109,
+        "recall": 0.6122448979591837,
+        "f1": 0.6976744186046512,
+        "mae": 0.43137254901960786
+      }
+    },
+    "macro_f1": 0.6982599593748704,
+    "mae": 0.39705882352941174,
+    "negative_images": 10,
+    "false_positive_images": 6,
+    "false_positive_objects_on_negative": 15,
+    "negative_false_positive_rate": 0.6,
+    "mAP50": 0.7062065200707948,
+    "mAP50_95": 0.48111317354818084
+  },
+  "threshold_selected_on": "development_val",
+  "notes": "Reviewed val is a subset of development val, not an independent test. AP uses Ultralytics validation loader; fixed-threshold metrics use app JPEG normalization. Matching is confidence-ordered at IoU 0.50. No organizer data used."
+}

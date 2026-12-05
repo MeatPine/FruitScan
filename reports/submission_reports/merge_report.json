@@ -1,0 +1,30 @@
+{
+  "train": {
+    "public_original": 1458,
+    "total": 1608,
+    "positive": 1578,
+    "reviewed_replaced": 120,
+    "reviewed_added": 30,
+    "negative": 30,
+    "objects": {
+      "apple": 1593,
+      "banana": 1116,
+      "pear": 499,
+      "orange": 3208
+    }
+  },
+  "val": {
+    "reviewed_replaced": 42,
+    "total": 454,
+    "positive": 444,
+    "public_original": 403,
+    "negative": 10,
+    "reviewed_added": 9,
+    "objects": {
+      "apple": 436,
+      "banana": 353,
+      "pear": 82,
+      "orange": 760
+    }
+  }
+}
