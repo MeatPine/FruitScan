@@ -1,1 +1,15 @@
-
+.venv/
+datasets/
+datasets_old.txt
+__pycache__/
+*.pyc
+*.pt
+*.zip
+runs/
+.cache/
+training_pack/
+.pytest_cache/
+fruitscan_app/storage/
+*.tmp
+*.cache
+reports_old.txt

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FruitScan — визуальный учёт</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">FS</div><div>FruitScan<small>Визуальный учёт</small></div></div>
+  <div class="navlabel">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+  <nav><button id="scanTab" class="nav active">◉ &nbsp; Сканирование</button><button id="historyTab" class="nav">▤ &nbsp; История</button></nav>
+  <div class="sidebar-footer"><span class="dot"></span> Локальное приложение<small>AtomAI Hack · 2026</small></div>
+</aside>
+<main>
+  <header><div><div class="eyebrow">ПАНЕЛЬ УЧЁТА</div><h1 id="pageTitle">Сканирование</h1></div><div id="modelStatus" class="status" role="status">Проверка модели…</div></header>
+  <section id="scanPage">
+    <p class="lead">Загрузите фотографию партии фруктов, чтобы определить состав и количество.</p>
+    <div class="workgrid">
+      <section class="panel image-panel">
+        <div class="panel-head"><h2>Фотография</h2><label class="button secondary" for="fileInput">Выбрать файл</label></div>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png" hidden>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Загрузить фотографию">
+          <div class="upload-icon">↥</div><strong>Перетащите фотографию сюда</strong><span>JPEG или PNG · до 15 МиБ</span>
+        </div>
+        <div id="previewWrap" class="preview" hidden><img id="photo" alt="Загруженная фотография"><svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
+        <div id="filename" class="muted file-name"></div>
+        <div class="actions"><button id="analyze" class="button primary" disabled>Распознать фрукты</button><label class="toggle"><input id="showBoxes" type="checkbox" checked> Показать рамки</label></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel result-panel">
+        <div class="panel-head"><h2>Результат</h2><span id="resultStatus" class="muted">Нет данных</span></div>
+        <div class="total"><span>Всего объектов</span><strong id="total">—</strong></div>
+        <div id="counts" class="counts"></div>
+        <h3>Обнаруженные объекты</h3><div id="details" class="details muted">Результаты появятся после обработки.</div>
+        <button id="save" class="button primary full" disabled>Сохранить результат</button>
+        <div class="exports"><button id="csvOne" class="button secondary" disabled>CSV</button><button id="jsonOne" class="button secondary" disabled>JSON</button></div>
+        <p class="fine">Количество относится к видимым объектам, а не к скрытым фруктам или массе партии.</p>
+      </section>
+    </div>
+  </section>
+  <section id="historyPage" hidden>
+    <p class="lead">Сохранённые сканирования доступны после перезапуска приложения.</p>
+    <div class="panel"><div class="panel-head"><h2>Сохранённые записи</h2><div class="exports"><a class="button secondary" href="/api/export/csv">Всё в CSV</a><a class="button secondary" href="/api/export/json">Всё в JSON</a></div></div><div id="historyList" class="history-list">Загрузка…</div></div>
+  </section>
+  <footer>FruitScan · Обнаружение четырёх классов фруктов · Данные хранятся на вашем компьютере</footer>
+</main>
+<script src="/static/app.js"></script>
+</body></html>

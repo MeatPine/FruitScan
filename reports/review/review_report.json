@@ -1,0 +1,30 @@
+{
+  "images": {
+    "train": {
+      "total": 150,
+      "positive": 120,
+      "negative": 30
+    },
+    "val": {
+      "total": 51,
+      "positive": 41,
+      "negative": 10
+    }
+  },
+  "objects": {
+    "train": {
+      "apple": 106,
+      "banana": 98,
+      "pear": 75,
+      "orange": 356
+    },
+    "val": {
+      "apple": 36,
+      "banana": 64,
+      "pear": 17,
+      "orange": 49
+    }
+  },
+  "numeric_requirements_missing": [],
+  "note": "Public source review; not a claim of own photography. Scene/near-duplicate review and source permissions remain human responsibilities."
+}

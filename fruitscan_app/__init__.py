@@ -1,0 +1,1 @@
+"""FruitScan local application."""
