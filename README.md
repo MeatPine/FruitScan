@@ -213,7 +213,21 @@ python evaluate_fruits.py evaluate --model runs/extended/weights/best.pt --out r
 python evaluate_fruits.py predict --model fruitscan_app/models/best.pt --images organizer_images --settings fruitscan_app/settings.json --out reports/organizer
 ```
 
-Скрипт сохраняет `predictions.json` с ID 1–4, рамками XYXY в пикселях и количеством по классам. Формат необходимо сверить с инструкцией организаторов после её получения. Итоговые метрики контрольного набора добавляются отдельно, без изменения модели.
+Скрипт сохраняет `predictions.json` с ID классов 1–4, рамками XYXY в пикселях и количеством по классам. Для плоского JSON по разъяснению организаторов от 05.12.2026 (20:24 МСК):
+
+```powershell
+python export_organizer.py reports/organizer/predictions.json reports/organizer/organizer_predictions.json
+```
+
+Одна запись соответствует одному обнаруженному объекту: `id` — порядковый номер обнаружения, `filename` — имя изображения, `class` — название класса, `class_id` — ID класса (1–4), `confidence` — уверенность от 0 до 1, `bbox` — XYXY в пикселях. Точные имена полей и смысл `id` организаторы не уточнили; исходный JSON сохраняется отдельно, в том числе для изображений без обнаружений. Преобразование не запускает модель и не меняет предсказания. Проверено на семи демонстрационных изображениях (19 обнаружений).
+
+Контрольные метрики рассчитываются только при наличии эталонной разметки. Если предоставлены метки YOLO с классами 0–3 и структурой `organizer_data/images/val` и `organizer_data/labels/val`, команда с фиксированными настройками:
+
+```powershell
+python evaluate_fruits.py evaluate --model fruitscan_app/models/best.pt --data organizer_data --out reports/organizer_metrics --imgsz 800 --device cpu --nms-iou 0.5 --conf 0.375
+```
+
+Подбор порога на контрольном наборе запрещён. Итоговые метрики добавляются отдельно в README, без изменения модели.
 
 ## Тестирование и демонстрация
 
@@ -260,7 +274,7 @@ python -m pytest fruitscan_app/tests -q
 
 SHA-256 весов: `a0f8bad2028bccca3a84853cdf226f135bac302e28da04a0dda34d5317c503d0`. Проверка в PowerShell: `Get-FileHash .\fruitscan_app\models\best.pt -Algorithm SHA256`.
 
-Версия сдачи фиксируется Git-тегом `submission-v1` (создать после проверки всех файлов, до отправки формы). После публикации контрольного набора обновляется только README в соответствии с разъяснением организаторов; веса и настройки не изменяются.
+Версия сдачи фиксируется Git-тегом `submission-v2` (создать после проверки всех файлов, до отправки формы). После публикации контрольного набора обновляется только README в соответствии с разъяснением организаторов; веса и настройки не изменяются.
 
 ## Вклад команды
 
