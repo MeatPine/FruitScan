@@ -1,8 +1,8 @@
-{
+﻿{
   "weights": "models/best.pt",
-  "confidence": 0.25,
+  "confidence": 0.375,
   "nms_iou": 0.5,
-  "imgsz": 640,
+  "imgsz": 800,
   "max_det": 300,
   "device": "cpu"
 }
